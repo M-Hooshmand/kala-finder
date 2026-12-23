@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0f172a">
+<title>قیمت‌یاب | GheymatYab</title>
+<link rel="manifest" href="/manifest.json">
+<style>
+:root{--bg:#0f172a;--card:#1e293b;--card2:#273449;--txt:#f8fafc;--muted:#94a3b8;--accent:#38bdf8;--accent2:#22c55e;--warn:#f59e0b;--radius:16px}
+*{box-sizing:border-box}
+body{margin:0;font-family:Vazirmatn,Tahoma,system-ui,sans-serif;background:linear-gradient(180deg,#0f172a 0%,#111827 45%,#0b1220 100%);color:var(--txt);min-height:100vh}
+.wrap{max-width:860px;margin:0 auto;padding:18px 14px 60px}
+header{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:6px 0 18px}
+.brand{display:flex;align-items:center;gap:10px}
+.logo{width:44px;height:44px;border-radius:14px;background:linear-gradient(135deg,#38bdf8,#22c55e);display:grid;place-items:center;font-size:22px}
+h1{font-size:21px;margin:0}
+.tag{color:var(--muted);font-size:12px;margin-top:3px}
+.card{background:var(--card);border:1px solid #334155;border-radius:var(--radius);padding:16px;margin-bottom:14px}
+textarea{width:100%;min-height:64px;resize:vertical;border-radius:12px;border:1px solid #475569;background:#0b1220;color:#fff;padding:12px;font-family:inherit;font-size:15px}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.btn{border:0;border-radius:12px;padding:11px 16px;font-family:inherit;font-size:14px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:7px}
+.primary{background:linear-gradient(135deg,#38bdf8,#0ea5e9);color:#06121f}
+.green{background:linear-gradient(135deg,#22c55e,#16a34a);color:#052e12}
+.ghost{background:var(--card2);color:var(--txt);border:1px solid #475569}
+.btn:disabled{opacity:.55;cursor:wait}
+input[type=file]{display:none}
+.preview{margin-top:12px;display:none}
+.preview img{max-height:190px;border-radius:12px;border:1px solid #475569}
+.small{font-size:12px;color:var(--muted)}
+.alert{border-radius:12px;padding:12px;margin-bottom:12px;font-size:13px;line-height:1.9}
+.alert.warn{background:#3a2a08;border:1px solid #a16207;color:#fde68a}
+.alert.info{background:#0c2a3d;border:1px solid #0369a1;color:#bae6fd}
+.alert.err{background:#3b1219;border:1px solid #9f1239;color:#fecdd3}
+.product{display:flex;gap:12px;align-items:center}
+.product img{width:84px;height:84px;object-fit:cover;border-radius:12px;border:1px solid #475569}
+.offers{display:grid;gap:10px;margin-top:6px}
+.offer{background:#111c31;border:1px solid #334155;border-radius:14px;padding:13px;display:flex;gap:12px}
+.offer .thumb{width:70px;height:70px;border-radius:10px;object-fit:cover;background:#0b1220;flex:0 0 auto}
+.offer .body{flex:1;min-width:0}
+.offer h3{font-size:14px;margin:0 0 6px;line-height:1.7}
+.offer .meta{display:flex;flex-wrap:wrap;gap:7px;align-items:center;font-size:12px;color:var(--muted)}
+.badge{background:#1d4ed8;color:#dbeafe;padding:2px 8px;border-radius:999px;font-size:11px}
+.price{color:#4ade80;font-weight:800;font-size:15px}
+.snippet{font-size:12px;color:#cbd5e1;line-height:1.9;margin-top:6px}
+.link{display:inline-block;margin-top:8px;color:#38bdf8;text-decoration:none;font-weight:700;font-size:13px;word-break:break-all}
+.gallery{display:flex;gap:8px;overflow:auto;padding:4px 0}
+.gallery img{height:92px;border-radius:10px;border:1px solid #475569;flex:0 0 auto}
+.spinner{width:18px;height:18px;border:3px solid #ffffff55;border-top-color:#fff;border-radius:50%;animation:spin .8s linear infinite;display:inline-block}
+@keyframes spin{to{transform:rotate(360deg)}}
+.section-title{font-size:14px;margin:0 0 10px;color:#e2e8f0}
+@media(max-width:560px){.offer{flex-direction:column}.offer .thumb{width:100%;height:140px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="brand">
+    <div class="logo">🔎</div>
+    <div><h1>قیمت‌یاب</h1><div class="tag">عکس بگیر، پیدا کن، ارزون‌ترین را بخر</div></div>
+  </div>
+</header>
+
+<div class="card">
+  <textarea id="query" placeholder="اسم محصول را بنویس... مثلا: آیفون ۱۵ پرومکس ۲۵۶ گیگ"></textarea>
+  <div class="row">
+    <button class="btn green" id="camBtn" onclick="camInput.click()">📷 دوربین / عکس بگیر</button>
+    <button class="btn ghost" onclick="fileInput.click()">🖼️ انتخاب از گالری</button>
+    <button class="btn primary" id="searchBtn" onclick="doSearch()">🔍 جستجو</button>
+  </div>
+  <input id="camInput" type="file" accept="image/*" capture="environment" onchange="onFile(this)">
+  <input id="fileInput" type="file" accept="image/*" onchange="onFile(this)">
+  <div class="preview" id="preview"><img id="previewImg" alt="preview"><div class="small" id="previewName"></div></div>
+  <div class="small" style="margin-top:10px">سایت‌های ایرانی از داخل کانتینر و سایت‌های فیلتر/خارجی (گوگل، اینستاگرام و...) از طریق سرور VPN جستجو می‌شوند.</div>
+</div>
+
+<div id="output"></div>
+</div>
+<script>
+let selectedFile = null;
+const $ = id => document.getElementById(id);
+function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function onFile(inp){
+  const f = inp.files && inp.files[0];
+  if(!f) return;
+  selectedFile = f;
+  $('preview').style.display='block';
+  $('previewImg').src = URL.createObjectURL(f);
+  $('previewName').textContent = 'عکس انتخاب شد: ' + f.name;
+  if(!$('query').value.trim()) $('query').value='';
+}
+async function doSearch(){
+  const q = $('query').value.trim();
+  if(!q && !selectedFile){ alert('اسم محصول را بنویس یا عکس بگیر'); return; }
+  const btn = $('searchBtn');
+  btn.disabled = true;
+  btn.innerHTML = '<span class="spinner"></span> در حال جستجو...';
+  $('output').innerHTML = '<div class="card small">هوش مصنوعی و منابع در حال بررسی هستند...</div>';
+  try{
+    const fd = new FormData();
+    fd.append('query', q);
+    if(selectedFile) fd.append('image', selectedFile, selectedFile.name || 'photo.jpg');
+    const res = await fetch('/api/search', {method:'POST', body: fd});
+    const data = await res.json();
+    if(!res.ok){ throw new Error(data.detail || ('خطای '+res.status)); }
+    render(data);
+  }catch(e){
+    $('output').innerHTML = '<div class="alert err">خطا: '+esc(e.message)+'</div>';
+  }finally{
+    btn.disabled = false; btn.innerHTML = '🔍 جستجو';
+  }
+}
+function render(d){
+  let h = '';
+  const p = d.product;
+  if(p && (p.name || p.brand)){
+    h += '<div class="card"><div class="product">';
+    if(d.image_url) h += '<img src="'+esc(d.image_url)+'" alt="">';
+    h += '<div><div class="section-title">تشخیص هوش مصنوعی</div><div><b>'+esc(p.name||'')+'</b> '+(p.brand?'— '+esc(p.brand):'')+(p.model?' '+esc(p.model):'')+'</div>';
+    if(p.confidence!==undefined) h += '<div class="small">اطمینان: '+Math.round((p.confidence||0)*100)+'٪</div>';
+    h += '<div class="small">کلیدواژه جستجو: '+esc(d.query)+'</div></div></div></div>';
+  }else if(d.image_url){
+    h += '<div class="card product"><img src="'+esc(d.image_url)+'" alt=""><div><div class="section-title">عکس محصول شما</div><div class="small">هنوز نام محصول مشخص نشده است.</div></div></div>';
+  }
+  if(d.need_clarification){
+    h += '<div class="alert warn">🤖 عکس را دیدم ولی مطمئن نیستم دقیقاً چیست. '+(p && p.name?('حدس من: <b>'+esc(p.name)+'</b>. '):'')+'لطفاً اسم درست محصول را در کادر بالا بنویس و دوباره «جستجو» را بزن.</div>';
+  }
+  if(d.notes && d.notes.some(x=>String(x).startsWith('ai_'))) {
+    h += '<div class="alert info">تشخیص تصویری الان در دسترس نبود؛ اگر اسم محصول را نوشته باشی، جستجوی متنی انجام شد. '+(d.notes.includes('ai_unavailable')?'(سهمیه/سرویس هوش مصنوعی موقتاً محدود است)':'')+'</div>';
+  }
+  if(d.warnings && d.warnings.length) h += '<div class="alert info">یادداشت منابع: '+esc(d.warnings.join(' | '))+'</div>';
+  if(d.images && d.images.length){
+    h += '<div class="card"><div class="section-title">🖼️ تصاویر پیدا شده محصول</div><div class="gallery">';
+    d.images.slice(0,12).forEach(u=>{ h += '<a href="'+esc(u)+'" target="_blank" rel="noopener"><img src="'+esc(u)+'" loading="lazy" alt=""></a>'; });
+    h += '</div></div>';
+  }
+  const offers = d.offers || [];
+  h += '<div class="section-title" style="margin-top:14px">💰 نتایج و قیمت‌ها ('+offers.length+' مورد)</div>';
+  if(!offers.length){
+    h += '<div class="card small">نتیجه‌ای از منابع پیدا نشد. '+(d.need_clarification?'لطفاً نام محصول را دقیق‌تر وارد کن.':'ممکن است اسم محصول را با برند/مدل دقیق‌تر وارد کنی.')+'</div>';
+  }else{
+    h += '<div class="offers">';
+    offers.forEach(o=>{
+      h += '<div class="offer">';
+      if(o.image_url) h += '<img class="thumb" src="'+esc(o.image_url)+'" loading="lazy" alt="">';
+      h += '<div class="body"><h3>'+esc(o.title||'محصول')+'</h3><div class="meta"><span class="badge">'+esc(o.source||'')+'</span>';
+      if(o.price_text || o.price_toman) h += '<span class="price">'+esc(o.price_text || (Number(o.price_toman).toLocaleString('fa-IR')+' تومان'))+'</span>';
+      else h += '<span>قیمت: نامشخص — در منبع بررسی کن</span>';
+      h += '</div>';
+      if(o.snippet) h += '<div class="snippet">'+esc(o.snippet)+'</div>';
+      h += '<div class="small" style="margin-top:6px">آخرین بروزرسانی: '+esc(o.fetched_at||d.updated_at||'')+'</div>';
+      if(o.url) h += '<a class="link" href="'+esc(o.url)+'" target="_blank" rel="noopener">مشاهده و خرید در منبع ↗</a>';
+      h += '</div></div>';
+    });
+    h += '</div>';
+  }
+  $('output').innerHTML = h;
+}
+</script>
+</body>
+</html>
