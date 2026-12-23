@@ -66,6 +66,8 @@ _ACCESSORY_TERMS = {
     "گلس", "محافظ", "قاب", "کاور", "کیس", "کبک", "کابل", "شارژر", "آداپتور",
     "هندزفری", "هدفون", "ایرباد", "پاوربانک", "اسپیکر", "هولدر", "پایه", "بند", "چسب", "فیلتر",
     "case", "cover", "glass", "protector", "cable", "charger", "adapter", "earbuds", "headphone", "holder", "film", "skin",
+    # spare parts must not show up when the user searches for the whole device
+    "lcd", "ال سی دی", "تاچ", "باتری", "سوکت", "برد", "دوربین", "بلندگو", "سنسور", "مادربرد",
 }
 
 def _norm_text(s: str) -> str:
@@ -99,7 +101,7 @@ def _query_profile(q: str) -> dict:
             categories |= cats
             continue
         models.append(tok)
-    allowed_acc = {t for t in toks if t in _ACCESSORY_TERMS}
+    allowed_acc = {t for t in toks if t in _ACCESSORY_TERMS} | {a for a in _ACCESSORY_TERMS if a in _norm_text(q)}
     return {"tokens": toks, "brand": brand, "categories": categories, "models": models, "allowed_acc": allowed_acc}
 
 def _relevance(profile: dict, title: str, snippet: str = "") -> Optional[float]:
