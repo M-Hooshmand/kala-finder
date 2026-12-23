@@ -130,7 +130,15 @@ async def torob_search(q: str) -> tuple[list, dict]:
                 if pv >= 1_000_000_000:
                     pv //= 10
                 key = it.get("random_key") or ""
-                url = it.get("web_client_absolute_url") or (f"https://torob.com/p/{key}/" if key else "")
+                url = it.get("web_client_absolute_url") or ""
+                if url.startswith("//"):
+                    url = "https:" + url
+                elif url.startswith("/"):
+                    url = "https://torob.com" + url
+                elif not url.startswith("http") and key:
+                    url = f"https://torob.com/p/{key}/"
+                elif not url and key:
+                    url = f"https://torob.com/p/{key}/"
                 shop = it.get("shop_text") or ""
                 snip = (shop + " | " + (it.get("name2") or "")).strip(" |")
                 out.append({
